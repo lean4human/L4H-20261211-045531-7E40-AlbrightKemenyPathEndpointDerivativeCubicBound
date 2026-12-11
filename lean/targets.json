@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045531-7E40-AlbrightKemenyPathEndpointDerivativeCubicBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, let $P_n$ be the simple path on vertices $0,\\ldots,n-1$, with edges between consecutive vertices. Give its edges weight one, give the endpoint nonedge $\\{0,n-1\\}$ weight $t$, and keep all other weights zero. Write $A_n(t)$ for this symmetric weighted adjacency matrix, $D_n(t)$ for the diagonal matrix of its row sums, and\n$$\nL_n(t)=I-D_n(t)^{-1/2}A_n(t)D_n(t)^{-1/2}.\n$$\nDefine $K_n(t)=\\sum_{\\lambda\\ne 0}\\lambda^{-1}$ over the nonzero eigenvalues of $L_n(t)$, counted with multiplicity.\n\nThe conjecture is that there are a real constant $C>0$ and an integer $N\\ge 3$ such that for every integer $n\\ge N$ the derivative $K_n'(0)$ exists and\n$$\n\\bigl|K_n'(0)\\bigr|\\le C n^3.\n$$",
+          "title": "Cubic bound for the endpoint derivative of Kemeny’s constant on paths",
+          "value": "The bound describes how the sensitivity of Kemeny’s constant to closing a path grows with the number of vertices."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，取顶点为 $0,\\ldots,n-1$ 的简单路径图 $P_n$，相邻编号的顶点之间有边。令这些边的权重为一，将端点非边 $\\{0,n-1\\}$ 的权重设为 $t$，其余权重保持为零。记所得对称加权邻接矩阵为 $A_n(t)$，以其行和为对角元的对角矩阵为 $D_n(t)$，并定义\n$$\nL_n(t)=I-D_n(t)^{-1/2}A_n(t)D_n(t)^{-1/2}.\n$$\n令 $K_n(t)=\\sum_{\\lambda\\ne 0}\\lambda^{-1}$，其中对 $L_n(t)$ 的非零特征值按重数求和。\n\n猜想断言，存在实常数 $C>0$ 和整数 $N\\ge 3$，使得对每个整数 $n\\ge N$，导数 $K_n'(0)$ 存在，且\n$$\n\\bigl|K_n'(0)\\bigr|\\le C n^3.\n$$",
+          "title": "路径图上凯梅尼常数端点导数的三次上界",
+          "value": "这个上界刻画在路径两端逐渐加入连边时，凯梅尼常数对边权变化的敏感程度如何随顶点数增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Connor Albright",
+          "Kimberly P. Hadaway",
+          "Ari Holcombe Pomerance",
+          "Joel Jeffries",
+          "Kate J. Lorenzen",
+          "Abigail K. Nix"
+        ],
+        "locator": "Section three, subsection two, Conjecture three dot five, second sentence, printed page nineteen.",
+        "path": "README.md",
+        "prior_credit": "Connor Albright and coauthors proposed the cubic upper bound for the path endpoint derivative in the second sentence of Conjecture three dot five.",
+        "revision": "32c56e4c63f7a4c3560f5115af19223d05ed88cb",
+        "sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae"
+      },
+      "state": "preparing",
+      "target_digest": "0b16859b05039648cc1c0f783a43285809b358ac602a372d99dd3d91fdc20a43"
+    }
+  }
 }
