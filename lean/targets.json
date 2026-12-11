@@ -24,6 +24,30 @@
           "value": "这个上界刻画在路径两端逐渐加入连边时，凯梅尼常数对边权变化的敏感程度如何随顶点数增长。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three is the smallest relevant path, with two nonadjacent endpoints. A neighborhood of zero supports the two-sided spectral derivative. The lower end of the eventual order range is inclusive.",
+        "correspondence": {
+          "conclusion": "There is a positive real constant and a single order threshold such that every path from that order onward has an ordinary real derivative at zero whose absolute value is at most that constant times the cube of the order.",
+          "correspondence": "Shifting the paper’s vertex labels down by one preserves the path and its endpoint pair. Positive degrees give the displayed normalization, and symmetry identifies the real characteristic roots with the normalized-Laplacian spectrum.",
+          "definitions": "The formal definition uses the consecutive-vertex path, its symmetric endpoint weight change, the perturbed degree row sums, the corresponding normalized Laplacian, and reciprocals of its nonzero real characteristic roots with multiplicity.",
+          "hypotheses": "The path order is at least three and the perturbation parameter is real near zero. Endpoint degrees are one plus the parameter and the other degrees are two, yielding a common positive-degree neighborhood.",
+          "reviewer": "site-review-drfOYLXwotVfmNc98ro9LzUxcINgRxqywAXH5c6faLw",
+          "scope": "The reviewed proposition expresses the original authors’ second sentence on growth of the path derivative. The first sentence’s comparison among graphs was registered as a separate problem.",
+          "source_statement": "The second sentence of Conjecture three dot five on printed page nineteen asserts a cubic growth bound for the particular path endpoint derivative identified in the preceding sentence and Figure 8."
+        },
+        "dependencies": "The target imports Mathlib for finite paths, matrices, characteristic roots, real arithmetic and real differentiation. The definitions and growth question are attributable to the original paper.",
+        "domains": "Path orders are natural numbers, equivalent to integers at least three. The vertex type is finite and the weights, derivative values and bound constant are real.",
+        "evidence": {
+          "audit_sha256": "13f2d752b1b446071abb430fd9dedd8ef23b4de8e81e6047c4897f6c8d56f053",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a57373abe5c2f63878af6e44e6e275a5ab2a9834ab2199fd13f308e6919bac64"
+        },
+        "nonvacuity": "All sufficiently large orders are present, every such path has the specified endpoints, and degrees are positive near zero. The conclusion requires an actual derivative for every qualifying order.",
+        "preparer": "site-publication-32c56e4c63f7a4c3560f5115af19223d05ed88cb",
+        "reviewer": "site-review-drfOYLXwotVfmNc98ro9LzUxcINgRxqywAXH5c6faLw",
+        "source_sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae",
+        "target_digest": "0b16859b05039648cc1c0f783a43285809b358ac602a372d99dd3d91fdc20a43"
+      },
       "source": {
         "authors": [
           "Connor Albright",
@@ -39,7 +63,7 @@
         "revision": "32c56e4c63f7a4c3560f5115af19223d05ed88cb",
         "sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b16859b05039648cc1c0f783a43285809b358ac602a372d99dd3d91fdc20a43"
     }
   }

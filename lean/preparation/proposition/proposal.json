@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, let $P_n$ be the simple path on vertices $0,\\ldots,n-1$, with edges between consecutive vertices.",
+      "id": "path-and-endpoints",
+      "lean_fragment": "  let pathKemeny (n : ℕ) (hn : 3 ≤ n) (t : ℝ) : ℝ :=\n    let a : Fin n := ⟨0, by omega⟩\n    let b : Fin n := ⟨n - 1, by omega⟩\n    let A : Matrix (Fin n) (Fin n) ℝ :=\n      (SimpleGraph.pathGraph n).adjMatrix ℝ +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give its edges weight one, give the endpoint nonedge $\\{0,n-1\\}$ weight $t$, and keep all other weights zero. Write $A_n(t)$ for this symmetric weighted adjacency matrix, $D_n(t)$ for the diagonal matrix of its row sums, and",
+      "id": "adjacency-and-degrees",
+      "lean_fragment": "    let A : Matrix (Fin n) (Fin n) ℝ :=\n      (SimpleGraph.pathGraph n).adjMatrix ℝ +\n        t • (Matrix.single a b 1 + Matrix.single b a 1)\n    let degree (i : Fin n) : ℝ := Finset.sum Finset.univ (A i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL_n(t)=I-D_n(t)^{-1/2}A_n(t)D_n(t)^{-1/2}.\n$$",
+      "id": "normalized-laplacian",
+      "lean_fragment": "    let degree (i : Fin n) : ℝ := Finset.sum Finset.univ (A i)\n    let L : Matrix (Fin n) (Fin n) ℝ :=\n      1 - Matrix.of (fun i j =>\n        A i j / (Real.sqrt (degree i) * Real.sqrt (degree j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $K_n(t)=\\sum_{\\lambda\\ne 0}\\lambda^{-1}$ over the nonzero eigenvalues of $L_n(t)$, counted with multiplicity.",
+      "id": "kemeny-spectrum",
+      "lean_fragment": "    let L : Matrix (Fin n) (Fin n) ℝ :=\n      1 - Matrix.of (fun i j =>\n        A i j / (Real.sqrt (degree i) * Real.sqrt (degree j)))\n    ((L.charpoly.roots.filter (· ≠ 0)).map (·⁻¹)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real parameter $t$ varies in a neighborhood of zero in which every weighted degree is positive. Both symmetric adjacency entries for the endpoint pair vary with $t$, and the degrees in $D_n(t)$ are recomputed from $A_n(t)$. The derivative is the ordinary real derivative at zero.",
+      "id": "derivative-at-zero",
+      "lean_fragment": "    ∀ (n : ℕ) (hn : 3 ≤ n), N ≤ n →\n      ∃ d : ℝ, HasDerivAt (pathKemeny n hn) d 0 ∧ |d| ≤ C * (n : ℝ) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that there are a real constant $C>0$ and an integer $N\\ge 3$ such that for every integer $n\\ge N$ the derivative $K_n'(0)$ exists and\n$$\n\\bigl|K_n'(0)\\bigr|\\le C n^3.\n$$",
+      "id": "uniform-cubic-bound",
+      "lean_fragment": "  ∃ (C : ℝ) (N : ℕ), 0 < C ∧ 3 ≤ N ∧\n    ∀ (n : ℕ) (hn : 3 ≤ n), N ≤ n →\n      ∃ d : ℝ, HasDerivAt (pathKemeny n hn) d 0 ∧ |d| ≤ C * (n : ℝ) ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32c56e4c63f7a4c3560f5115af19223d05ed88cb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the symmetric endpoint perturbation, recomputes the degrees, and defines Kemeny’s constant using the nonzero normalized Laplacian spectrum with multiplicity. It asks for an ordinary derivative at zero and a common eventual cubic bound on its magnitude.",
+      "credit": "Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen, and Abigail K. Nix posed the path growth assertion in the second sentence of Conjecture three dot five in the 2023 second version of their paper.",
+      "motivation": "Closing a path by gradually increasing the weight between its endpoints changes Kemeny’s constant. The conjecture asks whether the magnitude of this initial sensitivity is bounded by a fixed multiple of the cube of the number of vertices for all sufficiently large paths.",
+      "statement": "For each integer $n\\ge 3$, let $P_n$ be the simple path on vertices $0,\\ldots,n-1$, with edges between consecutive vertices. Give its edges weight one, give the endpoint nonedge $\\{0,n-1\\}$ weight $t$, and keep all other weights zero. Write $A_n(t)$ for this symmetric weighted adjacency matrix, $D_n(t)$ for the diagonal matrix of its row sums, and\n$$\nL_n(t)=I-D_n(t)^{-1/2}A_n(t)D_n(t)^{-1/2}.\n$$\nDefine $K_n(t)=\\sum_{\\lambda\\ne 0}\\lambda^{-1}$ over the nonzero eigenvalues of $L_n(t)$, counted with multiplicity.\n\nThe conjecture is that there are a real constant $C>0$ and an integer $N\\ge 3$ such that for every integer $n\\ge N$ the derivative $K_n'(0)$ exists and\n$$\n\\bigl|K_n'(0)\\bigr|\\le C n^3.\n$$",
+      "title": "Cubic bound for the endpoint derivative of Kemeny’s constant on paths"
+    },
+    "zh": {
+      "contribution": "Lean 目标用对称的端点权重扰动和重新计算的加权度构造归一化拉普拉斯，按重数对非零特征值的倒数求和，并要求零点处的通常实导数存在且其绝对值满足统一的渐近三次上界。",
+      "credit": "Connor Albright、Kimberly P. Hadaway、Ari Holcombe Pomerance、Joel Jeffries、Kate J. Lorenzen 和 Abigail K. Nix 在其二〇二三年论文的第二版中，于猜想三点五第二句提出路径端点导数的三次增长断言。",
+      "motivation": "逐渐增加路径两个端点之间的权重会改变凯梅尼常数。猜想询问，对所有充分大的路径，这一初始变化率的绝对值是否至多为顶点数三次方的固定倍数。",
+      "statement": "对每个整数 $n\\ge 3$，取顶点为 $0,\\ldots,n-1$ 的简单路径图 $P_n$，相邻编号的顶点之间有边。令这些边的权重为一，将端点非边 $\\{0,n-1\\}$ 的权重设为 $t$，其余权重保持为零。记所得对称加权邻接矩阵为 $A_n(t)$，以其行和为对角元的对角矩阵为 $D_n(t)$，并定义\n$$\nL_n(t)=I-D_n(t)^{-1/2}A_n(t)D_n(t)^{-1/2}.\n$$\n令 $K_n(t)=\\sum_{\\lambda\\ne 0}\\lambda^{-1}$，其中对 $L_n(t)$ 的非零特征值按重数求和。\n\n猜想断言，存在实常数 $C>0$ 和整数 $N\\ge 3$，使得对每个整数 $n\\ge N$，导数 $K_n'(0)$ 存在，且\n$$\n\\bigl|K_n'(0)\\bigr|\\le C n^3.\n$$",
+      "title": "路径图上凯梅尼常数端点导数的三次上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045531-7E40-AlbrightKemenyPathEndpointDerivativeCubicBound",
+  "review_scope": {
+    "boundary_cases": "Order three is the smallest relevant path, with two nonadjacent endpoints. A neighborhood of zero supports the two-sided spectral derivative. The lower end of the eventual order range is inclusive.",
+    "correspondence": {
+      "conclusion": "There is a positive real constant and a single order threshold such that every path from that order onward has an ordinary real derivative at zero whose absolute value is at most that constant times the cube of the order.",
+      "correspondence": "Shifting the paper’s vertex labels down by one preserves the path and its endpoint pair. Positive degrees give the displayed normalization, and symmetry identifies the real characteristic roots with the normalized-Laplacian spectrum.",
+      "definitions": "The formal definition uses the consecutive-vertex path, its symmetric endpoint weight change, the perturbed degree row sums, the corresponding normalized Laplacian, and reciprocals of its nonzero real characteristic roots with multiplicity.",
+      "hypotheses": "The path order is at least three and the perturbation parameter is real near zero. Endpoint degrees are one plus the parameter and the other degrees are two, yielding a common positive-degree neighborhood.",
+      "reviewer": "site-review-drfOYLXwotVfmNc98ro9LzUxcINgRxqywAXH5c6faLw",
+      "scope": "The reviewed proposition expresses the original authors’ second sentence on growth of the path derivative. The first sentence’s comparison among graphs was registered as a separate problem.",
+      "source_statement": "The second sentence of Conjecture three dot five on printed page nineteen asserts a cubic growth bound for the particular path endpoint derivative identified in the preceding sentence and Figure 8."
+    },
+    "dependencies": "The target imports Mathlib for finite paths, matrices, characteristic roots, real arithmetic and real differentiation. The definitions and growth question are attributable to the original paper.",
+    "domains": "Path orders are natural numbers, equivalent to integers at least three. The vertex type is finite and the weights, derivative values and bound constant are real.",
+    "nonvacuity": "All sufficiently large orders are present, every such path has the specified endpoints, and degrees are positive near zero. The conclusion requires an actual derivative for every qualifying order.",
+    "preparer": "site-publication-32c56e4c63f7a4c3560f5115af19223d05ed88cb",
+    "reviewer": "site-review-drfOYLXwotVfmNc98ro9LzUxcINgRxqywAXH5c6faLw",
+    "source_sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae",
+    "target_digest": "0b16859b05039648cc1c0f783a43285809b358ac602a372d99dd3d91fdc20a43"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Connor Albright",
+      "Kimberly P. Hadaway",
+      "Ari Holcombe Pomerance",
+      "Joel Jeffries",
+      "Kate J. Lorenzen",
+      "Abigail K. Nix"
+    ],
+    "locator": "Section three, subsection two, Conjecture three dot five, second sentence, printed page nineteen.",
+    "path": "README.md",
+    "prior_credit": "Connor Albright and coauthors proposed the cubic upper bound for the path endpoint derivative in the second sentence of Conjecture three dot five.",
+    "revision": "32c56e4c63f7a4c3560f5115af19223d05ed88cb",
+    "sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae"
+  },
+  "source_digest": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae",
+  "sources": {
+    "README.md": {
+      "sha256": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pathKemeny (n : ℕ) (hn : 3 ≤ n) (t : ℝ) : ℝ :=\n    let a : Fin n := ⟨0, by omega⟩\n    let b : Fin n := ⟨n - 1, by omega⟩\n    let A : Matrix (Fin n) (Fin n) ℝ :=\n      (SimpleGraph.pathGraph n).adjMatrix ℝ +\n        t • (Matrix.single a b 1 + Matrix.single b a 1)\n    let degree (i : Fin n) : ℝ := Finset.sum Finset.univ (A i)\n    let L : Matrix (Fin n) (Fin n) ℝ :=\n      1 - Matrix.of (fun i j =>\n        A i j / (Real.sqrt (degree i) * Real.sqrt (degree j)))\n    ((L.charpoly.roots.filter (· ≠ 0)).map (·⁻¹)).sum\n  ∃ (C : ℝ) (N : ℕ), 0 < C ∧ 3 ≤ N ∧\n    ∀ (n : ℕ) (hn : 3 ≤ n), N ≤ n →\n      ∃ d : ℝ, HasDerivAt (pathKemeny n hn) d 0 ∧ |d| ≤ C * (n : ℝ) ^ 3\n",
+    "state": "preparing",
+    "target_digest": "0b16859b05039648cc1c0f783a43285809b358ac602a372d99dd3d91fdc20a43"
+  },
+  "target_id": "proposition"
+}
