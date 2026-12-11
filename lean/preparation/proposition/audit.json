@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order three the two endpoint indices are zero and two, so the perturbation is already a nonedge. Order two has adjacent endpoints.",
+      "clause": "path-and-endpoints",
+      "conclusion": "The family in the derivative is precisely the connected simple path with a perturbation at its sole pair of endpoints.",
+      "definitions": "Mathlib pathGraph on Fin n joins consecutive indices. Subtracting one from every label in Figure 8 sends the two endpoint labels to zero and n minus one.",
+      "dependencies": "Mathlib supplies the finite vertex type, the path graph and its adjacency matrix. The two vertex terms use the explicit order bound.",
+      "hypotheses": "The lower bound of three puts both endpoints in Fin n, makes them distinct, and places at least one vertex between them.",
+      "nonvacuity": "There is a path for every natural order from three onward, with a concrete and unique unordered pair of endpoints.",
+      "quantifiers": "The path is defined for each natural order at least three. The final bound quantifies over every such order from the chosen threshold onward.",
+      "scope_and_credit": "Albright and coauthors specify this family in Figure 8 and identify the same endpoint pair in the first sentence of Conjecture three dot five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each endpoint has degree one plus the parameter and every other vertex has degree two. Both degrees are positive throughout a neighborhood of zero.",
+      "clause": "adjacency-and-degrees",
+      "conclusion": "The perturbed adjacency is symmetric and the degree at each vertex is precisely the sum of the entries in its current row.",
+      "definitions": "The path adjacency has unit entries on consecutive vertices. The two matrix units contribute the parameter to the two opposite endpoint entries.",
+      "dependencies": "The construction uses Mathlib path adjacency, single-entry matrices, real scalar multiplication, and the finite sum over a matrix row.",
+      "hypotheses": "At the base point the endpoint pair is a nonedge and its entries start at zero. Every unperturbed path edge retains weight one.",
+      "nonvacuity": "The endpoint entries have rate one. The perturbation is a genuine change even at order three, where the original middle vertex has degree two.",
+      "quantifiers": "At each path order and for each real parameter in the neighborhood of interest, the perturbation and row sums are recomputed.",
+      "scope_and_credit": "The weights and symmetric perturbation follow Sections one and two of the original paper. Section two subsection three explains the nonedge convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero all degrees are one or two. Positive endpoint degrees on the interval from negative one to one give the same expression on both sides of zero.",
+      "clause": "normalized-laplacian",
+      "conclusion": "This entrywise expression is exactly the symmetric normalized Laplacian defined in the original paper and displayed in the frozen manuscript.",
+      "definitions": "The matrix entry divides the current adjacency entry by the product of the two positive square roots. Matrix subtraction from one uses the identity matrix.",
+      "dependencies": "The definition uses Mathlib matrices and real square roots together with the row sums of the specified symmetric adjacency matrix.",
+      "hypotheses": "The graph is finite and each row sum is positive near zero, so both square roots and the inverse degree factors agree there.",
+      "nonvacuity": "The entrywise expression is defined with its intended denominator on an open interval around zero for every order admitted by the target.",
+      "quantifiers": "For every pair of vertex indices the formula uses the corresponding row sum at the same parameter and the identity-matrix entry at those indices.",
+      "scope_and_credit": "Section one of the paper gives the normalized Laplacian, and Figure 2 illustrates how its degree factors change with the real parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization has a zero eigenvalue from the degree vector with square-root entries near zero. The filter implements the stipulated exclusion of zero.",
+      "clause": "kemeny-spectrum",
+      "conclusion": "Filtering the root multiset for nonzero elements and summing their reciprocals implements the paper’s spectral expression for Kemeny’s constant.",
+      "definitions": "A real symmetric matrix is orthogonally diagonalizable, so its characteristic polynomial splits over the reals and its roots record the eigenvalues with multiplicity.",
+      "dependencies": "The encoding uses the Mathlib characteristic polynomial, its real root multiset, multiset filtering and mapping, and inversion in the real field.",
+      "hypotheses": "The target inherits symmetry from the perturbed adjacency and from the product of the two real square roots in each denominator.",
+      "nonvacuity": "At zero the connected path has nonzero spectrum. In particular the matrix has trace equal to the order because every diagonal entry is one.",
+      "quantifiers": "For each fixed order and parameter the sum ranges through the finite multiset of nonzero eigenvalues of the real symmetric normalized Laplacian.",
+      "scope_and_credit": "Sections one and three of the paper specify Kemeny’s constant by this reciprocal spectrum sum. Counting multiplicity is standard for that sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative parameter in the neighborhood still defines the real symmetric spectral formula. Only the local behavior at zero enters HasDerivAt.",
+      "clause": "derivative-at-zero",
+      "conclusion": "The asserted derivative is at the unperturbed path and uses the perturbed degree matrix as the weight varies on both sides of zero.",
+      "definitions": "HasDerivAt expresses the ordinary two-sided derivative of the spectral function at zero. Its value is the same variable used in the bound.",
+      "dependencies": "The derivative predicate is the Mathlib real derivative. It is applied to the function defined from the matrix and characteristic-root clauses.",
+      "hypotheses": "The statement considers the spectral expression on a neighborhood of zero. Positive degrees follow from the explicit path weights throughout that neighborhood.",
+      "nonvacuity": "The open interval around zero has positive degrees at every vertex. Derivative existence is asserted by the target for each qualifying order.",
+      "quantifiers": "For every order at or above the one chosen threshold, the target requires a real derivative value for the associated function of the real weight.",
+      "scope_and_credit": "Section two defines real matrix perturbations and Section three differentiates Kemeny’s constant. Conjecture three dot five specifies the endpoint direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is included. Enlarging a threshold to at least three leaves an eventual statement unchanged and ensures an endpoint nonedge.",
+      "clause": "uniform-cubic-bound",
+      "conclusion": "For each qualifying order the derivative exists at zero and its magnitude is at most the common constant times the cube of the order.",
+      "definitions": "The real coercion of the natural order is cubed. The absolute value of the real derivative is its magnitude for the usual big O interpretation.",
+      "dependencies": "The bound uses Mathlib real order, absolute value and powers, together with the real derivative and definitions of the path and its normalized spectrum.",
+      "hypotheses": "The threshold entails the lower order bound in the path definition. The same positive constant and threshold govern all the orders in the tail.",
+      "nonvacuity": "Each candidate threshold has arbitrarily large natural orders above it. A derivative witness at one order cannot establish the uniform conclusion.",
+      "quantifiers": "One positive real constant and one natural threshold at least three are chosen before the universal order. A derivative value is then required at each qualifying order.",
+      "scope_and_credit": "The second sentence of Conjecture three dot five is Albright and coauthors’ growth question. The first sentence separately compares signed derivatives across graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a57373abe5c2f63878af6e44e6e275a5ab2a9834ab2199fd13f308e6919bac64",
+  "repository": "lean4human/L4H-20261211-045531-7E40-AlbrightKemenyPathEndpointDerivativeCubicBound",
+  "reviewer_operation": "site-review-drfOYLXwotVfmNc98ro9LzUxcINgRxqywAXH5c6faLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture three dot five contains two sentences. Its second sentence asserts cubic growth of the derivative identified in the first sentence, namely the derivative for the two endpoints of the path. Figure 8 gives the endpoint perturbation and Sections one through three give the spectral and differential definitions. The frozen manuscript and target carry the full eventual absolute bound, including the derivative witness, positive constant and universal tail of path orders. The fixed source and proof of the first sentence’s separate comparison clarify which object the growth claim concerns.",
+  "source_digest": "33858123e3e637e60b85e76ac01b0a83e426a8f2e865936ccc382f515ab04cae",
+  "target_id": "proposition"
+}
